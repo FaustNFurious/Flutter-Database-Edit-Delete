@@ -41,6 +41,7 @@ class _MovieFormDialogState extends State<MovieFormDialog> {
   void _submitForm() {
     if (_formKey.currentState!.validate()) {
       final newMovie = Movie(
+        id: widget.movie?.id,
         title: _titleController.text, 
         duration: int.parse(_durationController.text), 
         plot: _plotController.text, 
@@ -78,7 +79,7 @@ class _MovieFormDialogState extends State<MovieFormDialog> {
                 controller: _durationController,
                 decoration: const InputDecoration(labelText: 'Durata in Minuti'),
                 keyboardType: TextInputType.number,
-                validator: (value) => value == null || int.parse(value) == null ? 'Inserisci un numero valido': null,
+                validator: (value) => value == null || int.tryParse(value) == null ? 'Inserisci un numero valido': null,
               ),
               TextFormField(
                 controller: _plotController,

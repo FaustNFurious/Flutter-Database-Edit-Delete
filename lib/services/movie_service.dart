@@ -35,6 +35,7 @@ class DBService {
       CREATE TABLE movies (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
+        duration INTEGER NOT NULL,
         plot TEXT NOT NULL,
         year INTEGER NOT NULL
       )
@@ -55,7 +56,7 @@ class DBService {
 
   Future<int> deleteMovies(int id) async {
     final db = await database;
-    return await db.delete('movie', where: 'id = ?', whereArgs: [id]);
+    return await db.delete('movies', where: 'id = ?', whereArgs: [id]);
   }
 
   Future<int> updateMovie (Movie movie) async {
